@@ -2,22 +2,203 @@
 layout: default
 ---
 
-{% include hero-section.html %}
+<style>
+  :root {
+    --site-ink: #101a2b;
+    --site-muted: #657187;
+    --site-accent: #78e0c3;
+    --site-paper: #f6f8fb;
+  }
+
+  body {
+    background: var(--site-paper);
+    color: var(--site-ink);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  .navigation {
+    background: rgba(12, 23, 41, .94);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 8px 30px rgba(7, 18, 34, .12);
+  }
+
+  .navigation .navbar { padding: 17px 5%; }
+  .navigation .navbar-brand h3 { font-size: 1.1rem; letter-spacing: -.03em; }
+  .navigation .nav-link {
+    color: rgba(255,255,255,.76) !important;
+    font-size: .88rem;
+    margin-left: 18px;
+    transition: color .2s ease;
+  }
+  .navigation .nav-link:hover { color: var(--site-accent) !important; }
+
+  .intro-hero {
+    position: relative;
+    overflow: hidden;
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    padding: 145px 0 105px;
+    color: #fff;
+    background:
+      radial-gradient(circle at 78% 28%, rgba(63, 130, 142, .25), transparent 30%),
+      radial-gradient(circle at 12% 100%, rgba(67, 91, 137, .24), transparent 36%),
+      #0c1729;
+  }
+
+  .intro-hero:after {
+    content: "";
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    right: -150px;
+    bottom: -280px;
+    border: 1px solid rgba(120,224,195,.22);
+    border-radius: 50%;
+    box-shadow: 0 0 0 55px rgba(120,224,195,.035), 0 0 0 110px rgba(120,224,195,.025);
+  }
+
+  .hero-kicker {
+    color: var(--site-accent);
+    text-transform: uppercase;
+    letter-spacing: .2em;
+    font-size: .73rem;
+    font-weight: 700;
+    margin-bottom: 24px;
+  }
+
+  .intro-hero h1 {
+    color: #fff;
+    font-size: clamp(3.2rem, 8vw, 6.4rem);
+    line-height: .98;
+    letter-spacing: -.075em;
+    font-weight: 750;
+    margin-bottom: 28px;
+  }
+
+  .intro-hero h1 span { color: var(--site-accent); }
+  .hero-summary {
+    max-width: 590px;
+    color: rgba(255,255,255,.72);
+    font-size: 1.12rem;
+    line-height: 1.85;
+  }
+
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+  .hero-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    padding: 13px 21px;
+    font-size: .88rem;
+    font-weight: 650;
+    text-decoration: none;
+    transition: transform .2s ease, background .2s ease;
+  }
+  .hero-actions a:hover { transform: translateY(-2px); }
+  .hero-primary { background: var(--site-accent); color: #102235; }
+  .hero-secondary { border: 1px solid rgba(255,255,255,.28); color: #fff; }
+
+  .hero-note {
+    position: relative;
+    z-index: 1;
+    margin-top: 68px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,.14);
+    color: rgba(255,255,255,.5);
+    font-size: .78rem;
+    letter-spacing: .06em;
+  }
+
+  .section { padding: 92px 0; }
+  .section:nth-of-type(even) { background: #fff; }
+  .section-title {
+    color: var(--site-ink);
+    font-size: clamp(1.9rem, 4vw, 2.65rem);
+    font-weight: 750;
+    letter-spacing: -.055em;
+    margin-bottom: 48px;
+  }
+
+  .section-title:after {
+    content: "";
+    display: block;
+    width: 42px;
+    height: 3px;
+    margin: 17px auto 0;
+    border-radius: 5px;
+    background: var(--site-accent);
+  }
+
+  .section p { color: var(--site-muted); line-height: 1.85; }
+  .section .paragraph-lg { font-size: 1.18rem; max-width: 790px; margin: 0 auto 28px; }
+  .btn-transparent {
+    border: 1px solid #cbd4df;
+    border-radius: 5px;
+    color: var(--site-ink);
+    padding: 12px 22px;
+    font-weight: 650;
+  }
+  .btn-transparent:hover { background: var(--site-ink); color: #fff; }
+
+  .section .card {
+    border: 1px solid #e8edf3;
+    border-radius: 10px;
+    box-shadow: 0 12px 34px rgba(18, 36, 58, .055) !important;
+    overflow: hidden;
+  }
+  .section .card-footer { border: 0; }
+  .section .card-title { color: var(--site-ink); font-size: .98rem; font-weight: 650; }
+  .section .progress-wrapper { border-radius: 0; }
+  .section .hover-shadow:hover { transform: translateY(-4px); transition: transform .2s ease; }
+
+  .section img { max-width: 100%; }
+  .section .rounded { border-radius: 9px !important; }
+  .section .hover-wrapper { box-shadow: 0 12px 32px rgba(18,36,58,.09); }
+  .section .hover-overlay { border-radius: 9px; }
+
+  .section-on-footer { background: #eaf0f5 !important; }
+  .section-on-footer .bg-white { border: 1px solid #e1e8ef; border-radius: 10px !important; }
+  .section-on-footer input, .section-on-footer textarea { border-color: #d9e1e9; }
+  footer { background: #0c1729; }
+
+  @media (max-width: 767px) {
+    .intro-hero { min-height: 590px; padding: 125px 0 75px; }
+    .intro-hero h1 { font-size: clamp(3.2rem, 17vw, 5rem); }
+    .hero-summary { font-size: 1rem; }
+    .section { padding: 68px 0; }
+    .navigation .navbar { padding: 12px 4%; }
+  }
+</style>
+
+<section class="intro-hero">
+  <div class="container position-relative" style="z-index: 1;">
+    <div class="row">
+      <div class="col-lg-9">
+        <div class="hero-kicker">Finance · Data · Technology</div>
+        <h1>Saahil<br><span>Thukral.</span></h1>
+        <p class="hero-summary">
+          Interested in the intersection of financial markets, data and technology.
+          I work across settlement operations and analytics, with a curiosity for
+          how better systems and sharper insights can improve the way markets work.
+        </p>
+        <div class="hero-actions">
+          <a class="hero-primary" href="/about">A little about me <span aria-hidden="true">&nbsp;↗</span></a>
+          <a class="hero-secondary" href="https://www.linkedin.com/in/saahil-thukral" target="_blank" rel="noopener">Connect on LinkedIn</a>
+        </div>
+        <div class="hero-note">TORONTO, CANADA &nbsp;·&nbsp; PERSONAL WEBSITE</div>
+      </div>
+    </div>
+  </div>
+</section>
 
 {% include about-section.html %}
 
-{% include skills-section.html %}
-
 {% include experience-section.html %}
-
-{% include education-section.html %}
-
-{% include services-section.html %}
 
 {% include portfolio-section.html %}
 
-<!-- {% include testimonial-section.html %} -->
+{% include skills-section.html %}
 
-<!-- {% include client-section.html %} -->
-
-<!-- {% include blog-section.html %} -->
+{% include education-section.html %}
