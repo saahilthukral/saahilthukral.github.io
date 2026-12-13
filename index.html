@@ -7,189 +7,100 @@ layout: default
     --site-ink: #101a2b;
     --site-muted: #657187;
     --site-accent: #78e0c3;
-    --site-paper: #f6f8fb;
+    --site-paper: #f5f7fa;
+    --site-line: #e4eaf0;
   }
-
-  body {
-    background: var(--site-paper);
-    color: var(--site-ink);
-    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  }
-
-  .navigation {
-    background: rgba(12, 23, 41, .94);
-    backdrop-filter: blur(14px);
-    box-shadow: 0 8px 30px rgba(7, 18, 34, .12);
-  }
-
+  body { background: var(--site-paper); color: var(--site-ink); font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  .navigation { background: rgba(12,23,41,.96); backdrop-filter: blur(14px); box-shadow: 0 8px 30px rgba(7,18,34,.12); }
   .navigation .navbar { padding: 17px 5%; }
   .navigation .navbar-brand h3 { font-size: 1.1rem; letter-spacing: -.03em; }
-  .navigation .nav-link {
-    color: rgba(255,255,255,.76) !important;
-    font-size: .88rem;
-    margin-left: 18px;
-    transition: color .2s ease;
-  }
+  .navigation .nav-link { color: rgba(255,255,255,.76) !important; font-size: .88rem; margin-left: 18px; transition: color .2s ease; }
   .navigation .nav-link:hover { color: var(--site-accent) !important; }
 
-  .intro-hero {
-    position: relative;
-    overflow: hidden;
-    min-height: 650px;
-    display: flex;
-    align-items: center;
-    padding: 145px 0 105px;
-    color: #fff;
-    background:
-      radial-gradient(circle at 78% 28%, rgba(63, 130, 142, .25), transparent 30%),
-      radial-gradient(circle at 12% 100%, rgba(67, 91, 137, .24), transparent 36%),
-      #0c1729;
-  }
-
-  .intro-hero:after {
-    content: "";
-    position: absolute;
-    width: 520px;
-    height: 520px;
-    right: -150px;
-    bottom: -280px;
-    border: 1px solid rgba(120,224,195,.22);
-    border-radius: 50%;
-    box-shadow: 0 0 0 55px rgba(120,224,195,.035), 0 0 0 110px rgba(120,224,195,.025);
-  }
-
-  .hero-kicker {
-    color: var(--site-accent);
-    text-transform: uppercase;
-    letter-spacing: .2em;
-    font-size: .73rem;
-    font-weight: 700;
-    margin-bottom: 24px;
-  }
-
-  .intro-hero h1 {
-    color: #fff;
-    font-size: clamp(3.2rem, 8vw, 6.4rem);
-    line-height: .98;
-    letter-spacing: -.075em;
-    font-weight: 750;
-    margin-bottom: 28px;
-  }
-
+  .intro-hero { position: relative; overflow: hidden; min-height: 650px; display: flex; align-items: center; padding: 145px 0 105px; color: #fff;
+    background: radial-gradient(circle at 78% 28%, rgba(63,130,142,.25), transparent 30%), radial-gradient(circle at 12% 100%, rgba(67,91,137,.24), transparent 36%), #0c1729; }
+  .intro-hero:after { content: ""; position: absolute; width: 520px; height: 520px; right: -150px; bottom: -280px; border: 1px solid rgba(120,224,195,.22); border-radius: 50%; box-shadow: 0 0 0 55px rgba(120,224,195,.035), 0 0 0 110px rgba(120,224,195,.025); }
+  .hero-kicker { color: var(--site-accent); text-transform: uppercase; letter-spacing: .2em; font-size: .73rem; font-weight: 700; margin-bottom: 24px; }
+  .intro-hero h1 { color: #fff; font-size: clamp(3.2rem,8vw,6.4rem); line-height: .98; letter-spacing: -.075em; font-weight: 750; margin-bottom: 28px; }
   .intro-hero h1 span { color: var(--site-accent); }
-  .hero-summary {
-    max-width: 590px;
-    color: rgba(255,255,255,.72);
-    font-size: 1.12rem;
-    line-height: 1.85;
-  }
-
+  .hero-summary { max-width: 590px; color: rgba(255,255,255,.72); font-size: 1.12rem; line-height: 1.85; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
-  .hero-actions a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 5px;
-    padding: 13px 21px;
-    font-size: .88rem;
-    font-weight: 650;
-    text-decoration: none;
-    transition: transform .2s ease, background .2s ease;
-  }
+  .hero-actions a { display: inline-flex; align-items: center; justify-content: center; border-radius: 5px; padding: 13px 21px; font-size: .88rem; font-weight: 650; text-decoration: none; transition: transform .2s ease, background .2s ease; }
   .hero-actions a:hover { transform: translateY(-2px); }
   .hero-primary { background: var(--site-accent); color: #102235; }
   .hero-secondary { border: 1px solid rgba(255,255,255,.28); color: #fff; }
-
-  .hero-note {
-    position: relative;
-    z-index: 1;
-    margin-top: 68px;
-    padding-top: 20px;
-    border-top: 1px solid rgba(255,255,255,.14);
-    color: rgba(255,255,255,.5);
-    font-size: .78rem;
-    letter-spacing: .06em;
-  }
+  .hero-note { position: relative; z-index: 1; margin-top: 68px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.14); color: rgba(255,255,255,.5); font-size: .78rem; letter-spacing: .06em; }
 
   .section { padding: 92px 0; }
-  .section:nth-of-type(even) { background: #fff; }
-  .section-title {
-    color: var(--site-ink);
-    font-size: clamp(1.9rem, 4vw, 2.65rem);
-    font-weight: 750;
-    letter-spacing: -.055em;
-    margin-bottom: 48px;
-  }
-
-  .section-title:after {
-    content: "";
-    display: block;
-    width: 42px;
-    height: 3px;
-    margin: 17px auto 0;
-    border-radius: 5px;
-    background: var(--site-accent);
-  }
-
+  .section-title { color: var(--site-ink); font-size: clamp(1.9rem,4vw,2.65rem); font-weight: 750; letter-spacing: -.055em; margin-bottom: 16px; }
+  .section-title:after { content: ""; display: block; width: 42px; height: 3px; margin: 17px auto 0; border-radius: 5px; background: var(--site-accent); }
+  .section-intro { color: var(--site-muted); max-width: 680px; margin: 0 auto 46px; line-height: 1.8; text-align: center; }
   .section p { color: var(--site-muted); line-height: 1.85; }
   .section .paragraph-lg { font-size: 1.18rem; max-width: 790px; margin: 0 auto 28px; }
-  .btn-transparent {
-    border: 1px solid #cbd4df;
-    border-radius: 5px;
-    color: var(--site-ink);
-    padding: 12px 22px;
-    font-weight: 650;
-  }
+  .btn-transparent { border: 1px solid #cbd4df; border-radius: 5px; color: var(--site-ink); padding: 12px 22px; font-weight: 650; }
   .btn-transparent:hover { background: var(--site-ink); color: #fff; }
-
-  .section .card {
-    border: 1px solid #e8edf3;
-    border-radius: 10px;
-    box-shadow: 0 12px 34px rgba(18, 36, 58, .055) !important;
-    overflow: hidden;
-  }
+  .section .card { border: 1px solid #e8edf3; border-radius: 10px; box-shadow: 0 12px 34px rgba(18,36,58,.055) !important; overflow: hidden; }
   .section .card-footer { border: 0; }
   .section .card-title { color: var(--site-ink); font-size: .98rem; font-weight: 650; }
   .section .progress-wrapper { border-radius: 0; }
   .section .hover-shadow:hover { transform: translateY(-4px); transition: transform .2s ease; }
-
   .section img { max-width: 100%; }
   .section .rounded { border-radius: 9px !important; }
   .section .hover-wrapper { box-shadow: 0 12px 32px rgba(18,36,58,.09); }
   .section .hover-overlay { border-radius: 9px; }
 
-  .section-on-footer { background: #eaf0f5 !important; }
-  .section-on-footer .bg-white { border: 1px solid #e1e8ef; border-radius: 10px !important; }
-  .section-on-footer input, .section-on-footer textarea { border-color: #d9e1e9; }
-  footer { background: #0c1729; }
+  .market-section { background: #0f1d31; color: #fff; }
+  .market-section .section-title { color: #fff; }
+  .market-section .section-intro { color: rgba(255,255,255,.62); }
+  .market-topline { display:flex; justify-content:space-between; align-items:center; gap:14px; margin-bottom:20px; color:rgba(255,255,255,.55); font-size:.72rem; letter-spacing:.13em; text-transform:uppercase; }
+  .market-status { display:inline-flex; align-items:center; gap:8px; border:1px solid rgba(120,224,195,.25); color:var(--site-accent); border-radius:30px; padding:7px 11px; letter-spacing:.06em; }
+  .market-status:before { content:""; width:6px; height:6px; border-radius:50%; background:var(--site-accent); }
+  .market-card { height:100%; min-height:190px; padding:25px; border:1px solid rgba(255,255,255,.12); border-radius:9px; background:rgba(255,255,255,.045); transition:transform .2s ease, border-color .2s ease; }
+  .market-card:hover { transform:translateY(-4px); border-color:rgba(120,224,195,.48); }
+  .market-card .market-label { color:rgba(255,255,255,.54); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; }
+  .market-card h3 { color:#fff; font-size:1.25rem; font-weight:650; margin:16px 0 9px; }
+  .market-card p { color:rgba(255,255,255,.58); font-size:.88rem; line-height:1.7; margin-bottom:17px; }
+  .market-card a { color:var(--site-accent); font-size:.82rem; font-weight:650; text-decoration:none; }
+  .market-footnote { margin-top:22px; color:rgba(255,255,255,.42); font-size:.75rem; }
 
-  @media (max-width: 767px) {
-    .intro-hero { min-height: 590px; padding: 125px 0 75px; }
-    .intro-hero h1 { font-size: clamp(3.2rem, 17vw, 5rem); }
-    .hero-summary { font-size: 1rem; }
-    .section { padding: 68px 0; }
-    .navigation .navbar { padding: 12px 4%; }
+  .project-card, .note-card { height:100%; padding:28px; background:#fff; border:1px solid var(--site-line); border-radius:10px; transition:transform .2s ease, box-shadow .2s ease; }
+  .project-card:hover, .note-card:hover { transform:translateY(-4px); box-shadow:0 18px 38px rgba(18,36,58,.08); }
+  .eyebrow { color:#438e7b; text-transform:uppercase; letter-spacing:.14em; font-size:.68rem; font-weight:750; }
+  .project-card h3, .note-card h3 { color:var(--site-ink); font-size:1.2rem; font-weight:700; letter-spacing:-.03em; margin:14px 0 10px; }
+  .project-card p, .note-card p { font-size:.9rem; }
+  .text-link { display:inline-block; margin-top:12px; color:#267c68; font-size:.84rem; font-weight:700; text-decoration:none; }
+  .text-link:hover { color:#145744; text-decoration:underline; }
+  .tag-row { display:flex; flex-wrap:wrap; gap:7px; margin-top:18px; }
+  .tag { border:1px solid #e2e9ee; border-radius:30px; padding:5px 9px; color:#68778a; font-size:.7rem; }
+  .note-card { background:#f9fbfc; }
+  .note-number { color:#d0dce4; font-size:2rem; font-weight:750; letter-spacing:-.06em; }
+  .section-on-footer { background:#eaf0f5 !important; }
+  .section-on-footer .bg-white { border:1px solid #e1e8ef; border-radius:10px !important; }
+  .section-on-footer input, .section-on-footer textarea { border-color:#d9e1e9; }
+  footer { background:#0c1729; }
+
+  @media (max-width:767px) {
+    .intro-hero { min-height:590px; padding:125px 0 75px; }
+    .intro-hero h1 { font-size:clamp(3.2rem,17vw,5rem); }
+    .hero-summary { font-size:1rem; }
+    .section { padding:68px 0; }
+    .navigation .navbar { padding:12px 4%; }
+    .market-topline { align-items:flex-start; flex-direction:column; }
   }
 </style>
 
 <section class="intro-hero">
-  <div class="container position-relative" style="z-index: 1;">
-    <div class="row">
-      <div class="col-lg-9">
-        <div class="hero-kicker">Finance · Data · Technology</div>
-        <h1>Saahil<br><span>Thukral.</span></h1>
-        <p class="hero-summary">
-          Interested in the intersection of financial markets, data and technology.
-          I work across settlement operations and analytics, with a curiosity for
-          how better systems and sharper insights can improve the way markets work.
-        </p>
-        <div class="hero-actions">
-          <a class="hero-primary" href="/about">A little about me <span aria-hidden="true">&nbsp;↗</span></a>
-          <a class="hero-secondary" href="https://www.linkedin.com/in/saahil-thukral" target="_blank" rel="noopener">Connect on LinkedIn</a>
-        </div>
-        <div class="hero-note">TORONTO, CANADA &nbsp;·&nbsp; PERSONAL WEBSITE</div>
+  <div class="container position-relative" style="z-index:1;">
+    <div class="row"><div class="col-lg-9">
+      <div class="hero-kicker">Finance · Data · Technology</div>
+      <h1>Saahil<br><span>Thukral.</span></h1>
+      <p class="hero-summary">Interested in the intersection of financial markets, data and technology. I work across settlement operations and analytics, with a curiosity for how better systems and sharper insights can improve the way markets work.</p>
+      <div class="hero-actions">
+        <a class="hero-primary" href="/about">A little about me <span aria-hidden="true">&nbsp;↗</span></a>
+        <a class="hero-secondary" href="https://www.linkedin.com/in/saahil-thukral" target="_blank" rel="noopener">Connect on LinkedIn</a>
       </div>
-    </div>
+      <div class="hero-note">TORONTO, CANADA &nbsp;·&nbsp; PERSONAL WEBSITE</div>
+    </div></div>
   </div>
 </section>
 
@@ -197,7 +108,165 @@ layout: default
 
 {% include experience-section.html %}
 
+<section class="section market-section" id="markets">
+  <div class="container">
+    <div class="text-center">
+      <div class="hero-kicker">The market lens</div>
+      <h2 class="section-title">What I'm watching</h2>
+      <p class="section-intro">A curated watchlist of the themes and public data sources I follow across rates, currencies and monetary policy.</p>
+    </div>
+    <div class="market-topline">
+      <span>Market research dashboard</span>
+      <span class="market-status">Research watchlist · Not live quotes</span>
+    </div>
+    <div class="row">
+      <div class="col-lg-4 col-md-6 mb-3">
+        <div class="market-card">
+          <div class="market-label">01 / Fixed income</div>
+          <h3>Government yield curves</h3>
+          <p>Canadian, U.S. and major sovereign curves — policy expectations, term premia and the shape of the curve.</p>
+          <a href="https://www.bankofcanada.ca/rates/interest-rates/" target="_blank" rel="noopener">Bank of Canada rates ↗</a>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 mb-3">
+        <div class="market-card">
+          <div class="market-label">02 / Foreign exchange</div>
+          <h3>CAD &amp; G10 currencies</h3>
+          <p>How rate differentials, commodity exposure and central-bank expectations feed into currency markets.</p>
+          <a href="https://www.bankofcanada.ca/rates/exchange/" target="_blank" rel="noopener">Bank of Canada FX data ↗</a>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 mb-3">
+        <div class="market-card">
+          <div class="market-label">03 / Monetary policy</div>
+          <h3>Central banks &amp; macro</h3>
+          <p>Policy decisions, inflation, labour-market signals and the data shaping the global rates outlook.</p>
+          <a href="https://www.federalreserve.gov/monetarypolicy.htm" target="_blank" rel="noopener">Federal Reserve policy ↗</a>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 mb-3">
+        <div class="market-card">
+          <div class="market-label">04 / Sovereign funding</div>
+          <h3>Issuance &amp; debt markets</h3>
+          <p>Government financing plans, auction calendars, issuance composition and the evolution of public debt.</p>
+          <a href="https://www.dmo.gov.uk/" target="_blank" rel="noopener">UK Debt Management Office ↗</a>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 mb-3">
+        <div class="market-card">
+          <div class="market-label">05 / Money markets</div>
+          <h3>Funding &amp; liquidity</h3>
+          <p>Short-term rates, secured funding, collateral and the plumbing that supports financial-market liquidity.</p>
+          <a href="https://www.newyorkfed.org/markets/reference-rates" target="_blank" rel="noopener">NY Fed reference rates ↗</a>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 mb-3">
+        <div class="market-card">
+          <div class="market-label">06 / Global data</div>
+          <h3>Macro indicators</h3>
+          <p>Cross-country economic series for comparing growth, inflation and financial conditions over time.</p>
+          <a href="https://data.imf.org/" target="_blank" rel="noopener">IMF Data ↗</a>
+        </div>
+      </div>
+    </div>
+    <div class="market-footnote">External links point to public data and policy sources. No market prices or performance figures are represented as live data.</div>
+  </div>
+</section>
+
+<section class="section" id="research">
+  <div class="container">
+    <div class="text-center">
+      <div class="hero-kicker">Building &amp; exploring</div>
+      <h2 class="section-title">Projects &amp; research</h2>
+      <p class="section-intro">A mix of completed analytical projects and areas I'm exploring at the intersection of markets, data and technology.</p>
+    </div>
+    <div class="row">
+      <div class="col-lg-6 mb-4">
+        <div class="project-card">
+          <div class="eyebrow">Data analysis · GitHub project</div>
+          <h3>Annual Reported Crimes in Toronto</h3>
+          <p>An analytical project exploring reported-crime data across Toronto, using public data to investigate patterns and trends.</p>
+          <div class="tag-row"><span class="tag">Public data</span><span class="tag">Exploratory analysis</span></div>
+          <a class="text-link" href="https://github.com/saahilthukral/Annual-Reported-Crimes-in-Toronto" target="_blank" rel="noopener">Explore project ↗</a>
+        </div>
+      </div>
+      <div class="col-lg-6 mb-4">
+        <div class="project-card">
+          <div class="eyebrow">Financial analysis · GitHub project</div>
+          <h3>Bank Acquisitions</h3>
+          <p>A project focused on bank acquisition data and the analysis of activity across the financial-services sector.</p>
+          <div class="tag-row"><span class="tag">Financial services</span><span class="tag">Data analysis</span></div>
+          <a class="text-link" href="https://github.com/saahilthukral/BankAcquisitions" target="_blank" rel="noopener">Explore project ↗</a>
+        </div>
+      </div>
+      <div class="col-lg-4 mb-4">
+        <div class="project-card">
+          <div class="eyebrow">Research direction</div>
+          <h3>Fixed-income analytics</h3>
+          <p>Yield-curve construction, sovereign bond pricing, spread analysis and tools for understanding rates markets.</p>
+          <div class="tag-row"><span class="tag">Python</span><span class="tag">Rates</span><span class="tag">Quant</span></div>
+        </div>
+      </div>
+      <div class="col-lg-4 mb-4">
+        <div class="project-card">
+          <div class="eyebrow">Research direction</div>
+          <h3>Settlement intelligence</h3>
+          <p>Exploring how data and automation can improve reconciliation, exception management and operational controls.</p>
+          <div class="tag-row"><span class="tag">Automation</span><span class="tag">Risk</span><span class="tag">AI</span></div>
+        </div>
+      </div>
+      <div class="col-lg-4 mb-4">
+        <div class="project-card">
+          <div class="eyebrow">Research direction</div>
+          <h3>Government funding</h3>
+          <p>Exploring issuance strategy, money markets, liquidity management and the interaction between public finance and markets.</p>
+          <div class="tag-row"><span class="tag">Treasury</span><span class="tag">Macro</span><span class="tag">Research</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 {% include portfolio-section.html %}
+
+<section class="section" id="notes" style="background:#fff;">
+  <div class="container">
+    <div class="text-center">
+      <div class="hero-kicker">Ideas in progress</div>
+      <h2 class="section-title">Notes &amp; perspectives</h2>
+      <p class="section-intro">A place for concise explainers and observations on the systems, instruments and ideas shaping financial markets.</p>
+    </div>
+    <div class="row">
+      <div class="col-lg-4 mb-4">
+        <article class="note-card">
+          <div class="note-number">01</div>
+          <div class="eyebrow">Fixed income</div>
+          <h3>Reading a government yield curve</h3>
+          <p>What the curve can tell us about market expectations, term premium and the outlook for monetary policy.</p>
+          <span class="tag">Planned note</span>
+        </article>
+      </div>
+      <div class="col-lg-4 mb-4">
+        <article class="note-card">
+          <div class="note-number">02</div>
+          <div class="eyebrow">Market infrastructure</div>
+          <h3>The mechanics behind settlement risk</h3>
+          <p>A practical look at why matching, funding, timing and exception management matter to smooth market operations.</p>
+          <span class="tag">Planned note</span>
+        </article>
+      </div>
+      <div class="col-lg-4 mb-4">
+        <article class="note-card">
+          <div class="note-number">03</div>
+          <div class="eyebrow">Data &amp; technology</div>
+          <h3>From operational data to better decisions</h3>
+          <p>How analytics can help identify recurring exceptions, surface patterns and support more effective controls.</p>
+          <span class="tag">Planned note</span>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
 
 {% include skills-section.html %}
 
